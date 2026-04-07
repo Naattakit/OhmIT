@@ -1,0 +1,15 @@
+#results {
+    background: white;
+    border: 1px solid #ddd;
+    max-width: 400px;
+    position: absolute;
+}
+
+.result-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.result-item:hover {
+    background: #f2f2f2;
+}

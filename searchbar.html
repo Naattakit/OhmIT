@@ -1,0 +1,33 @@
+<input type="text" id="search" placeholder="Search activities...">
+<div id="results"></div>
+
+<script>
+const input = document.getElementById("search");
+const results = document.getElementById("results");
+
+input.addEventListener("keyup", function() {
+    let query = this.value;
+
+    if (query.length < 1) {
+        results.innerHTML = "";
+        return;
+    }
+
+    fetch("search.php?query=" + query)
+        .then(res => res.json())
+        .then(data => {
+            let html = "";
+
+            data.forEach(item => {
+                html += `
+                    <div>
+                        <b>${item.title}</b><br>
+                        <small>${item.category}</small>
+                    </div>
+                `;
+            });
+
+            results.innerHTML = html;
+        });
+});
+</script>
